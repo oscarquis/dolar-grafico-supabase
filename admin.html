@@ -22,7 +22,7 @@ h1 {
   text-align: center;
 }
 
-#login, #panel {
+#login, #menu, #panel {
   background: white;
   padding: 20px;
   border-radius: 10px;
@@ -124,9 +124,33 @@ th {
 
 </div>
 
+<div id="menu" style="display:none;">
 
+  <h2>📋 Menú de administración</h2>
+
+  <button type="button" onclick="abrirTelegram()">
+    📨 Telegram
+  </button>
+
+  <a href="https://oscarquis.github.io/tiktok-automatico/"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <button type="button">
+      🎬 TikTok Automático
+    </button>
+
+  </a>
+
+  <button type="button" onclick="logout()">
+    🚪 Cerrar sesión
+  </button>
+
+</div>
 <div id="panel" style="display:none;">
-
+<button type="button" onclick="volverMenu()">
+  ⬅️ Volver al menú
+</button>
   <h2>👥 Suscriptores</h2>
 
   <button onclick="cargarSuscriptores()">
@@ -210,13 +234,14 @@ async function login() {
     document.getElementById("login").style.display =
       "none";
 
-    document.getElementById("panel").style.display =
-      "block";
+    document.getElementById("menu").style.display =
+  "block";
 
-    document.getElementById("mensaje").textContent =
-      "";
+document.getElementById("panel").style.display =
+  "none";
 
-    cargarSuscriptores();
+document.getElementById("mensaje").textContent =
+  "";
 
   } catch (error) {
 
@@ -226,7 +251,27 @@ async function login() {
     console.error(error);
   }
 }
+function abrirTelegram() {
 
+  document.getElementById("menu").style.display =
+    "none";
+
+  document.getElementById("panel").style.display =
+    "block";
+
+  cargarSuscriptores();
+
+}
+
+function volverMenu() {
+
+  document.getElementById("panel").style.display =
+    "none";
+
+  document.getElementById("menu").style.display =
+    "block";
+
+}
 
 async function cargarSuscriptores() {
 
@@ -641,21 +686,23 @@ async function comprobarSesion() {
     const datos =
       await respuesta.json();
 
-    if (datos.autorizado) {
+    
+if (datos.autorizado) {
 
-      document.getElementById(
-        "login"
-      ).style.display =
-        "none";
+  document.getElementById(
+    "login"
+  ).style.display = "none";
 
-      document.getElementById(
-        "panel"
-      ).style.display =
-        "block";
+  document.getElementById(
+    "menu"
+  ).style.display = "block";
 
-      cargarSuscriptores();
+  document.getElementById(
+    "panel"
+  ).style.display = "none";
 
-    }
+}
+      
 
   } catch (error) {
 
